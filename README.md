@@ -12,7 +12,7 @@ Most new bonding curves die fast. This bot buys only coins showing sustained, br
 
 - **Entry** — a coin becomes a buy when, over a 30-slot window, it has net inflow ≥ 1.5 SOL, ≥ 5 buy trades from ≥ 5 distinct wallets, ≥ 10 trades total, price up 6–100% from the window start, price within 5% of its window high and within 10% of its 150-slot breakout high, the newer half of the window stronger than the older half, no single wallet over 60% of buy SOL, age ≥ 500 slots since creation, and real SOL reserves between 2 and 60 SOL.
 - **Sizing** — first buy 0.05 SOL, pyramid adds of 0.10 SOL only while the price is above the last add and the position is at or above cost, up to 0.40 SOL per coin and 4 SOL total exposure; at most 5 open positions.
-- **Exits** — take profit at +40%, stop loss at −12% of cost, trailing stop of 20% once the peak is +4% above cost, fade exit on net outflow over 15 slots, exit on a single ≥ 5 SOL sell, and a 900-slot max hold (unless up ≥ 10%).
+- **Exits** — take profit at +40%, stop loss at −12% of cost, trailing stop of 12% once the peak is +4% above cost, fade exit on net outflow over 15 slots, exit on a single ≥ 5 SOL sell, and a 900-slot max hold (unless up ≥ 10%).
 - **Guardrail probes** — when fills or coins lag a 6-hour pace toward 30 coins / 120 fills, the bot opens tiny 0.012 SOL probe round trips (buy, sell as soon as the buy lands) so the 20-coin / 0.01 SOL round-trip bar stays covered.
 
 ## Determinism
@@ -25,7 +25,7 @@ Graded locally with a from-scratch port of the replay engine (fees, latency, sel
 
 | Window | Net PnL | Max drawdown | Fills | Coins | Round trips (≥ 0.01 SOL) | Win rate |
 | --- | --- | --- | --- | --- | --- | --- |
-| Full 24 h dev data | −0.175 SOL | 7.0% | 344 | 80 | 122 / 80 coins | 9.0% |
+| Full 24 h dev data | −0.172 SOL | 7.0% | 344 | 80 | 122 / 80 coins | 9.0% |
 | First 6 h slice | +0.324 SOL | 2.1% | 126 | 32 | 48 / 32 coins | 10.4% |
 | Second 6 h slice | −0.240 SOL | 2.7% | 120 | 30 | 49 / 30 coins | 8.2% |
 
